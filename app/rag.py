@@ -4,9 +4,9 @@ from typing import List, Optional
 from langchain.text_splitter import MarkdownHeaderTextSplitter
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
-from langchain_openai import OpenAIEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from app.config import require_openai_key, settings
+from app.config import require_google_key, settings
 
 
 def load_and_chunk_kb(kb_path: str) -> List[Document]:
@@ -24,10 +24,20 @@ def load_and_chunk_kb(kb_path: str) -> List[Document]:
     return splitter.split_text(content)
 
 
-def get_embeddings() -> OpenAIEmbeddings:
-    return OpenAIEmbeddings(
-        model=settings.embedding_model,
-        api_key=require_openai_key(),
+def get_embeddings() -> GoogleGenerativeAIEmbeddings:
+    model = settings.embedding_model
+    if model in {
+        "models/text-embedding-004",
+        "text-embedding-004",
+        "models/embedding-001",
+        "embedding-001",
+        "gemini-embedding-001",
+    }:
+        model = "models/gemini-embedding-001"
+
+    return GoogleGenerativeAIEmbeddings(
+        model=model,
+        google_api_key=require_google_key(),
     )
 
 

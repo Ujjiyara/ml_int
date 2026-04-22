@@ -2,9 +2,9 @@ import re
 from typing import List, Optional
 
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
-from langchain_openai import ChatOpenAI
+from langchain_google_genai import ChatGoogleGenerativeAI
 
-from app.config import require_openai_key, settings
+from app.config import require_google_key, settings
 from app.prompts import (
     ASK_EMAIL_PROMPT,
     ASK_NAME_PROMPT,
@@ -34,15 +34,15 @@ KNOWN_PLATFORMS = [
 ]
 
 
-_llm_cache: Optional[ChatOpenAI] = None
+_llm_cache: Optional[ChatGoogleGenerativeAI] = None
 
 
-def get_llm() -> ChatOpenAI:
+def get_llm() -> ChatGoogleGenerativeAI:
     global _llm_cache
     if _llm_cache is None:
-        _llm_cache = ChatOpenAI(
+        _llm_cache = ChatGoogleGenerativeAI(
             model=settings.llm_model,
-            api_key=require_openai_key(),
+            google_api_key=require_google_key(),
             temperature=0.2,
         )
     return _llm_cache

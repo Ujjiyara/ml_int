@@ -56,7 +56,7 @@ def render_progress() -> None:
 def main() -> None:
     st.set_page_config(page_title="AutoStream AI", page_icon="🎬", layout="centered")
     st.title("🎬 AutoStream Assistant")
-    st.caption("LangGraph + ChromaDB + GPT-4o-mini")
+    st.caption("LangGraph + ChromaDB + Gemini")
 
     init_session()
     render_sidebar()

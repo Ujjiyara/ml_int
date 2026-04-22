@@ -6,7 +6,7 @@ A LangGraph-powered conversational AI that converts social media conversations i
 
 ### Prerequisites
 - Python 3.9+
-- OpenAI API key
+- Google AI Studio API key (Gemini)
 
 ### Setup
 ```bash
@@ -16,7 +16,7 @@ python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# Edit .env and set OPENAI_API_KEY
+# Edit .env and set GOOGLE_API_KEY (or GEMINI_API_KEY)
 ```
 
 ### Ingest Knowledge Base (first run)
@@ -37,7 +37,7 @@ pytest tests/ -v
 ## Architecture Explanation
 I chose LangGraph because this assignment needs deterministic, inspectable control over a multi-step flow. The lead capture sequence must always happen in a strict order (name, then email, then platform), and LangGraph allows this through explicit node transitions rather than relying on free-form LLM behavior. The graph begins with intent classification, then conditionally routes to either RAG retrieval or direct response generation. If high intent is detected, the graph enters a guarded collection path where routing is controlled by a state cursor (`collection_step`) instead of prompt text.
 
-State is maintained in a single `AgentState` TypedDict that includes chat history, latest intent, retrieved context, lead fields, and collection status. In Streamlit, this state is persisted in `st.session_state`, preserving continuity across 5-6+ turns. RAG is implemented with a local Markdown knowledge base chunked by headings, embedded with OpenAI embeddings, and stored in ChromaDB for similarity retrieval. This design cleanly separates concerns (intent, retrieval, response, collection, tool execution), improves testability, and makes future extension straightforward.
+State is maintained in a single `AgentState` TypedDict that includes chat history, latest intent, retrieved context, lead fields, and collection status. In Streamlit, this state is persisted in `st.session_state`, preserving continuity across 5-6+ turns. RAG is implemented with a local Markdown knowledge base chunked by headings, embedded with Gemini embeddings, and stored in ChromaDB for similarity retrieval. This design cleanly separates concerns (intent, retrieval, response, collection, tool execution), improves testability, and makes future extension straightforward.
 
 ## WhatsApp Deployment (Webhook Plan)
 Use Meta WhatsApp Cloud API with a FastAPI webhook service:
